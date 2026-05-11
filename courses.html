@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduNova — Courses</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="brand-icon">⬡</span><span class="brand-text">EduNova</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="nav_home">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="courses.html" data-i18n="nav_courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="instructors.html" data-i18n="nav_instructors">Instructors</a></li>
+        <li class="nav-item"><a class="nav-link" href="scholarships.html" data-i18n="nav_scholarships">Scholarships</a></li>
+        <li class="nav-item"><a class="nav-link" href="forum.html" data-i18n="nav_forum">Forum</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <button class="lang-toggle" onclick="toggleLang()" id="langBtn">🌐 العربية</button>
+        <a href="login.html" class="btn-outline-edu" data-i18n="nav_login">Log in</a>
+        <a href="register.html" class="btn-solid-edu" data-i18n="nav_register">Get Started</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Search Hero -->
+<div class="search-hero">
+  <div class="container">
+    <h1 class="fw-800" data-i18n="courses_title">All Courses</h1>
+    <p data-i18n="courses_sub">Discover thousands of courses across every discipline</p>
+    <div class="search-bar-big">
+      <input type="text" id="searchInput" data-i18n-placeholder="search_ph" placeholder="Search courses..."/>
+      <button onclick="filterCourses()" data-i18n="search_btn">Search</button>
+    </div>
+  </div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+    <!-- Filters -->
+    <div class="filter-bar d-flex flex-wrap gap-3 align-items-center mb-4">
+      <select class="form-select" style="width:auto" id="catFilter" onchange="filterCourses()">
+        <option value="" data-i18n="filter_all">All Categories</option>
+        <option value="cs" data-i18n="cat_cs">Computer Science</option>
+        <option value="math" data-i18n="cat_math">Mathematics</option>
+        <option value="science" data-i18n="cat_science">Sciences</option>
+        <option value="lang" data-i18n="cat_lang">Languages</option>
+        <option value="arts" data-i18n="cat_arts">Arts & Design</option>
+        <option value="biz" data-i18n="cat_biz">Business</option>
+      </select>
+      <select class="form-select" style="width:auto" id="levelFilter" onchange="filterCourses()">
+        <option value="" data-i18n="filter_level">All Levels</option>
+        <option value="beginner" data-i18n="tag_beginner">Beginner</option>
+        <option value="intermediate" data-i18n="tag_inter">Intermediate</option>
+        <option value="advanced" data-i18n="tag_adv">Advanced</option>
+      </select>
+    </div>
+
+    <!-- Course Grid -->
+    <div class="row g-4" id="courseGrid">
+      <div class="col-md-6 col-lg-4" data-cat="cs" data-level="beginner">
+        <div class="course-card">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#6C63FF,#3D5AF1)">
+            <span class="course-tag" data-i18n="tag_beginner">Beginner</span>
+            <i class="bi bi-code-slash course-thumb-icon"></i>
+          </div>
+          <div class="course-body">
+            <p class="course-cat" data-i18n="cat_cs">Computer Science</p>
+            <h5 class="course-name" data-i18n="c1_name">Intro to Web Development</h5>
+            <p class="course-instructor"><i class="bi bi-person-fill"></i> Dr. Sarah Mitchell</p>
+            <div class="course-meta">
+              <span><i class="bi bi-play-btn"></i> 42 <span data-i18n="lessons">lessons</span></span>
+              <span><i class="bi bi-star-fill text-warning"></i> 4.9</span>
+              <span class="course-free" data-i18n="free">Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-cat="math" data-level="intermediate">
+        <div class="course-card">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">
+            <span class="course-tag" data-i18n="tag_inter">Intermediate</span>
+            <i class="bi bi-calculator course-thumb-icon"></i>
+          </div>
+          <div class="course-body">
+            <p class="course-cat" data-i18n="cat_math">Mathematics</p>
+            <h5 class="course-name" data-i18n="c2_name">Linear Algebra & Calculus</h5>
+            <p class="course-instructor"><i class="bi bi-person-fill"></i> Prof. James Chen</p>
+            <div class="course-meta">
+              <span><i class="bi bi-play-btn"></i> 65 <span data-i18n="lessons">lessons</span></span>
+              <span><i class="bi bi-star-fill text-warning"></i> 4.8</span>
+              <span class="course-free" data-i18n="free">Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-cat="cs" data-level="advanced">
+        <div class="course-card">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#10B981,#0EA5E9)">
+            <span class="course-tag" data-i18n="tag_adv">Advanced</span>
+            <i class="bi bi-robot course-thumb-icon"></i>
+          </div>
+          <div class="course-body">
+            <p class="course-cat" data-i18n="cat_cs">Computer Science</p>
+            <h5 class="course-name" data-i18n="c3_name">Machine Learning Fundamentals</h5>
+            <p class="course-instructor"><i class="bi bi-person-fill"></i> Dr. Layla Hassan</p>
+            <div class="course-meta">
+              <span><i class="bi bi-play-btn"></i> 88 <span data-i18n="lessons">lessons</span></span>
+              <span><i class="bi bi-star-fill text-warning"></i> 4.9</span>
+              <span class="course-free" data-i18n="free">Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-cat="science" data-level="beginner">
+        <div class="course-card">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#EC4899,#8B5CF6)">
+            <span class="course-tag" data-i18n="tag_beginner">Beginner</span>
+            <i class="bi bi-eyedropper course-thumb-icon"></i>
+          </div>
+          <div class="course-body">
+            <p class="course-cat" data-i18n="cat_science">Sciences</p>
+            <h5 class="course-name">Introduction to Chemistry</h5>
+            <p class="course-instructor"><i class="bi bi-person-fill"></i> Dr. Emily Ross</p>
+            <div class="course-meta">
+              <span><i class="bi bi-play-btn"></i> 38 <span data-i18n="lessons">lessons</span></span>
+              <span><i class="bi bi-star-fill text-warning"></i> 4.7</span>
+              <span class="course-free" data-i18n="free">Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-cat="biz" data-level="intermediate">
+        <div class="course-card">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#06B6D4,#3B82F6)">
+            <span class="course-tag" data-i18n="tag_inter">Intermediate</span>
+            <i class="bi bi-graph-up course-thumb-icon"></i>
+          </div>
+          <div class="course-body">
+            <p class="course-cat" data-i18n="cat_biz">Business</p>
+            <h5 class="course-name">Digital Marketing Strategy</h5>
+            <p class="course-instructor"><i class="bi bi-person-fill"></i> Prof. Nour Khalil</p>
+            <div class="course-meta">
+              <span><i class="bi bi-play-btn"></i> 51 <span data-i18n="lessons">lessons</span></span>
+              <span><i class="bi bi-star-fill text-warning"></i> 4.6</span>
+              <span class="course-free" data-i18n="free">Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-cat="arts" data-level="beginner">
+        <div class="course-card">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#F97316,#FBBF24)">
+            <span class="course-tag" data-i18n="tag_beginner">Beginner</span>
+            <i class="bi bi-palette course-thumb-icon"></i>
+          </div>
+          <div class="course-body">
+            <p class="course-cat" data-i18n="cat_arts">Arts & Design</p>
+            <h5 class="course-name">UI/UX Design Essentials</h5>
+            <p class="course-instructor"><i class="bi bi-person-fill"></i> Mariam Fouad</p>
+            <div class="course-meta">
+              <span><i class="bi bi-play-btn"></i> 44 <span data-i18n="lessons">lessons</span></span>
+              <span><i class="bi bi-star-fill text-warning"></i> 4.8</span>
+              <span class="course-free" data-i18n="free">Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">⬡ EduNova</div>
+        <p class="footer-desc" data-i18n="footer_desc">Empowering learners worldwide with quality education, accessible to all.</p>
+      </div>
+      <div class="col-lg-2">
+        <h6 class="footer-heading" data-i18n="footer_learn">Learn</h6>
+        <ul class="footer-links">
+          <li><a href="courses.html" data-i18n="nav_courses">Courses</a></li>
+          <li><a href="instructors.html" data-i18n="nav_instructors">Instructors</a></li>
+          <li><a href="scholarships.html" data-i18n="nav_scholarships">Scholarships</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2">
+        <h6 class="footer-heading" data-i18n="footer_community">Community</h6>
+        <ul class="footer-links">
+          <li><a href="forum.html" data-i18n="nav_forum">Forum</a></li>
+          <li><a href="dashboard.html" data-i18n="footer_dashboard">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-heading" data-i18n="footer_newsletter">Newsletter</h6>
+        <div class="footer-newsletter">
+          <input type="email" class="form-control" data-i18n-placeholder="footer_email_ph" placeholder="Your email address"/>
+          <button class="btn-solid-edu" data-i18n="footer_subscribe">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 EduNova. <span data-i18n="footer_rights">All rights reserved.</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+<script>
+function filterCourses() {
+  const cat = document.getElementById('catFilter').value;
+  const level = document.getElementById('levelFilter').value;
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('#courseGrid > [data-cat]').forEach(card => {
+    const matchCat = !cat || card.dataset.cat === cat;
+    const matchLevel = !level || card.dataset.level === level;
+    const matchQ = !q || card.textContent.toLowerCase().includes(q);
+    card.style.display = (matchCat && matchLevel && matchQ) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

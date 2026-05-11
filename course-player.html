@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduNova — Course Player</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+
+</head>
+<body>
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html"><span class="brand-icon">⬡</span><span class="brand-text">EduNova</span></a>
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <button class="lang-toggle" onclick="toggleLang()" id="langBtn">🌐 العربية</button>
+      <span style="font-size:0.85rem;color:var(--muted)">Intro to Web Development</span>
+      <a href="dashboard.html" class="btn-outline-edu" style="font-size:0.83rem">← Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<div style="padding-top:70px; min-height:100vh; background:#F8F8FF">
+  <div class="container-fluid px-4 py-4">
+    <div class="row g-4">
+
+      <!-- Video + Tabs -->
+      <div class="col-lg-8">
+        <!-- Video -->
+        <div class="video-player mb-3" id="videoArea">
+          <div class="text-center">
+            <div class="play-btn-big mx-auto mb-3" onclick="playLesson()">
+              <i class="bi bi-play-fill"></i>
+            </div>
+            <p style="color:#9CA3AF;font-size:0.9rem" id="nowPlaying">Lesson 1: What is HTML?</p>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="d-flex justify-content-between align-items-center mb-2" style="font-size:0.83rem;color:var(--muted)">
+          <span>Course Progress</span><span>78%</span>
+        </div>
+        <div class="progress-bar-custom mb-4"><div class="progress-fill" style="width:78%"></div></div>
+
+        <!-- Tabs -->
+        <div class="d-flex gap-2 mb-4">
+          <button class="tab-btn active" onclick="showTab('overview',this)">Overview</button>
+          <button class="tab-btn" onclick="showTab('notes',this)">Notes</button>
+          <button class="tab-btn" onclick="showTab('resources',this)">Resources</button>
+          <button class="tab-btn" onclick="showTab('reviews',this)">Reviews</button>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tab-overview" class="dash-stat-card">
+          <h5 class="fw-700 mb-3">About This Course</h5>
+          <p class="text-muted" style="font-size:0.93rem;line-height:1.8">
+            This course takes you from zero to a fully functional web developer. You'll learn HTML5, CSS3, JavaScript, and how to build responsive websites using modern tools. Perfect for beginners with no prior experience.
+          </p>
+          <div class="row g-3 mt-3">
+            <div class="col-6 col-md-3 text-center">
+              <div class="fw-700" style="font-size:1.3rem">42</div>
+              <div class="text-muted" style="font-size:0.8rem">Lessons</div>
+            </div>
+            <div class="col-6 col-md-3 text-center">
+              <div class="fw-700" style="font-size:1.3rem">18h</div>
+              <div class="text-muted" style="font-size:0.8rem">Video</div>
+            </div>
+            <div class="col-6 col-md-3 text-center">
+              <div class="fw-700" style="font-size:1.3rem">4.9 ⭐</div>
+              <div class="text-muted" style="font-size:0.8rem">Rating</div>
+            </div>
+            <div class="col-6 col-md-3 text-center">
+              <div class="fw-700" style="font-size:1.3rem">Certificate</div>
+              <div class="text-muted" style="font-size:0.8rem">Included</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-notes" class="dash-stat-card" style="display:none">
+          <h5 class="fw-700 mb-3">My Notes</h5>
+          <textarea class="form-control mb-3" rows="5" placeholder="Take notes here while watching..."></textarea>
+          <button class="btn-solid-edu" onclick="alert('Notes saved!')">Save Notes</button>
+        </div>
+
+        <div id="tab-resources" class="dash-stat-card" style="display:none">
+          <h5 class="fw-700 mb-3">Downloadable Resources</h5>
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex justify-content-between align-items-center p-3 rounded-3" style="background:#F3F4F6">
+              <div><i class="bi bi-file-pdf text-danger me-2"></i> <strong>HTML5 Reference Guide.pdf</strong></div>
+              <a href="#" class="btn-outline-edu" style="font-size:0.8rem;padding:5px 14px">Download</a>
+            </div>
+            <div class="d-flex justify-content-between align-items-center p-3 rounded-3" style="background:#F3F4F6">
+              <div><i class="bi bi-file-zip text-warning me-2"></i> <strong>Starter Files.zip</strong></div>
+              <a href="#" class="btn-outline-edu" style="font-size:0.8rem;padding:5px 14px">Download</a>
+            </div>
+            <div class="d-flex justify-content-between align-items-center p-3 rounded-3" style="background:#F3F4F6">
+              <div><i class="bi bi-file-earmark-text text-primary me-2"></i> <strong>CSS Cheat Sheet.pdf</strong></div>
+              <a href="#" class="btn-outline-edu" style="font-size:0.8rem;padding:5px 14px">Download</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-reviews" class="dash-stat-card" style="display:none">
+          <h5 class="fw-700 mb-4">Student Reviews</h5>
+          <div class="d-flex flex-column gap-4">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <strong>Omar Y.</strong>
+                <span style="color:#F59E0B;font-size:0.85rem">★★★★★</span>
+              </div>
+              <p class="text-muted mb-0" style="font-size:0.88rem">"Amazing course! The explanations are super clear and the projects are really fun to build."</p>
+            </div>
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <strong>Sara M.</strong>
+                <span style="color:#F59E0B;font-size:0.85rem">★★★★★</span>
+              </div>
+              <p class="text-muted mb-0" style="font-size:0.88rem">"Best web development course I've found. Dr. Mitchell explains everything step by step."</p>
+            </div>
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <strong>Ali K.</strong>
+                <span style="color:#F59E0B;font-size:0.85rem">★★★★☆</span>
+              </div>
+              <p class="text-muted mb-0" style="font-size:0.88rem">"Great content. Would love more JavaScript exercises but overall really solid."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson List Sidebar -->
+      <div class="col-lg-4">
+        <div class="dash-stat-card" style="position:sticky;top:80px">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-700 mb-0">Course Content</h6>
+            <span class="badge-edu">42 lessons</span>
+          </div>
+          <div style="max-height:500px;overflow-y:auto" class="d-flex flex-column gap-1">
+            <div class="lesson-item done" onclick="setLesson(this,'Lesson 1: What is HTML?')">
+              <div class="lesson-num"><i class="bi bi-check"></i></div>
+              <div>
+                <div style="font-size:0.88rem;font-weight:600">What is HTML?</div>
+                <div style="font-size:0.75rem;color:var(--muted)">8:24 min</div>
+              </div>
+            </div>
+            <div class="lesson-item done" onclick="setLesson(this,'Lesson 2: HTML Tags & Structure')">
+              <div class="lesson-num"><i class="bi bi-check"></i></div>
+              <div>
+                <div style="font-size:0.88rem;font-weight:600">HTML Tags & Structure</div>
+                <div style="font-size:0.75rem;color:var(--muted)">12:10 min</div>
+              </div>
+            </div>
+            <div class="lesson-item active" onclick="setLesson(this,'Lesson 3: CSS Basics')">
+              <div class="lesson-num">3</div>
+              <div>
+                <div style="font-size:0.88rem;font-weight:600">CSS Basics</div>
+                <div style="font-size:0.75rem;color:var(--muted)">15:32 min</div>
+              </div>
+            </div>
+            <div class="lesson-item" onclick="setLesson(this,'Lesson 4: Box Model')">
+              <div class="lesson-num">4</div>
+              <div>
+                <div style="font-size:0.88rem;font-weight:600">The Box Model</div>
+                <div style="font-size:0.75rem;color:var(--muted)">10:45 min</div>
+              </div>
+            </div>
+            <div class="lesson-item" onclick="setLesson(this,'Lesson 5: Flexbox Layout')">
+              <div class="lesson-num">5</div>
+              <div>
+                <div style="font-size:0.88rem;font-weight:600">Flexbox Layout</div>
+                <div style="font-size:0.75rem;color:var(--muted)">18:20 min</div>
+              </div>
+            </div>
+            <div class="lesson-item" onclick="setLesson(this,'Lesson 6: CSS Grid')">
+              <div class="lesson-num">6</div>
+              <div>
+                <div style="font-size:0.88rem;font-weight:600">CSS Grid</div>
+                <div style="font-size:0.75rem;color:var(--muted)">14:55 min</div>
+              </div>
+            </div>
+            <div class="lesson-item" onclick="setLesson(this,'Lesson 7: JavaScript Intro')">
+              <div class="lesson-num">7</div>
+              <div>
+                <div style="font-size:0.88rem;font-weight:600">JavaScript Intro</div>
+                <div style="font-size:0.75rem;color:var(--muted)">20:10 min</div>
+              </div>
+            </div>
+            <div class="lesson-item" onclick="setLesson(this,'Lesson 8: DOM Manipulation')">
+              <div class="lesson-num">8</div>
+              <div>
+                <div style="font-size:0.88rem;font-weight:600">DOM Manipulation</div>
+                <div style="font-size:0.75rem;color:var(--muted)">22:35 min</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 pt-3" style="border-top:1px solid var(--border)">
+            <a href="quiz.html" class="btn-solid-edu d-block text-center">Take Chapter Quiz</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('[id^="tab-"]').forEach(t => t.style.display = 'none');
+  document.getElementById('tab-' + id).style.display = 'block';
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function setLesson(el, title) {
+  document.querySelectorAll('.lesson-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('nowPlaying').textContent = title;
+}
+
+function playLesson() {
+  const area = document.getElementById('videoArea');
+  area.innerHTML = `
+    <div class="text-center w-100 px-4">
+      <div style="background:rgba(79,70,229,0.2);border-radius:12px;padding:60px 20px">
+        <i class="bi bi-play-circle-fill" style="font-size:4rem;color:#A5B4FC"></i>
+        <p style="color:#9CA3AF;margin-top:16px;font-size:0.93rem">▶ Video playing: <strong style="color:#fff">${document.getElementById('nowPlaying').textContent}</strong></p>
+        <p style="color:#6B7280;font-size:0.8rem">(Simulated player — connect a real video source in production)</p>
+      </div>
+    </div>`;
+}
+</script>
+</body>
+</html>

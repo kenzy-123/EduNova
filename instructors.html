@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduNova — Instructors</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="brand-icon">⬡</span><span class="brand-text">EduNova</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="nav_home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="courses.html" data-i18n="nav_courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link active" href="instructors.html" data-i18n="nav_instructors">Instructors</a></li>
+        <li class="nav-item"><a class="nav-link" href="scholarships.html" data-i18n="nav_scholarships">Scholarships</a></li>
+        <li class="nav-item"><a class="nav-link" href="forum.html" data-i18n="nav_forum">Forum</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <button class="lang-toggle" onclick="toggleLang()" id="langBtn">🌐 العربية</button>
+        <a href="login.html" class="btn-outline-edu" data-i18n="nav_login">Log in</a>
+        <a href="register.html" class="btn-solid-edu" data-i18n="nav_register">Get Started</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <h1 data-i18n="instructors_title">Meet Our Instructors</h1>
+    <p data-i18n="instructors_sub">Expert educators from top universities and industries</p>
+  </div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="instructor-card">
+          <div class="instructor-avatar" style="background:linear-gradient(135deg,#6C63FF,#3D5AF1)">SM</div>
+          <div class="instructor-name">Dr. Sarah Mitchell</div>
+          <div class="instructor-spec">Web Development</div>
+          <div class="instructor-meta"><i class="bi bi-star-fill text-warning"></i> 4.9 &nbsp;·&nbsp; 12 courses &nbsp;·&nbsp; 45K students</div>
+          <a href="chat.html" class="btn-outline-edu d-block mt-3" style="font-size:0.83rem">Book Session</a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="instructor-card">
+          <div class="instructor-avatar" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">JC</div>
+          <div class="instructor-name">Prof. James Chen</div>
+          <div class="instructor-spec">Mathematics</div>
+          <div class="instructor-meta"><i class="bi bi-star-fill text-warning"></i> 4.8 &nbsp;·&nbsp; 8 courses &nbsp;·&nbsp; 38K students</div>
+          <a href="chat.html" class="btn-outline-edu d-block mt-3" style="font-size:0.83rem">Book Session</a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="instructor-card">
+          <div class="instructor-avatar" style="background:linear-gradient(135deg,#10B981,#0EA5E9)">LH</div>
+          <div class="instructor-name">Dr. Layla Hassan</div>
+          <div class="instructor-spec">AI & Machine Learning</div>
+          <div class="instructor-meta"><i class="bi bi-star-fill text-warning"></i> 4.9 &nbsp;·&nbsp; 15 courses &nbsp;·&nbsp; 62K students</div>
+          <a href="chat.html" class="btn-outline-edu d-block mt-3" style="font-size:0.83rem">Book Session</a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="instructor-card">
+          <div class="instructor-avatar" style="background:linear-gradient(135deg,#EC4899,#8B5CF6)">ER</div>
+          <div class="instructor-name">Dr. Emily Ross</div>
+          <div class="instructor-spec">Chemistry & Biology</div>
+          <div class="instructor-meta"><i class="bi bi-star-fill text-warning"></i> 4.7 &nbsp;·&nbsp; 6 courses &nbsp;·&nbsp; 22K students</div>
+          <a href="chat.html" class="btn-outline-edu d-block mt-3" style="font-size:0.83rem">Book Session</a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="instructor-card">
+          <div class="instructor-avatar" style="background:linear-gradient(135deg,#06B6D4,#3B82F6)">NK</div>
+          <div class="instructor-name">Prof. Nour Khalil</div>
+          <div class="instructor-spec">Business & Marketing</div>
+          <div class="instructor-meta"><i class="bi bi-star-fill text-warning"></i> 4.6 &nbsp;·&nbsp; 9 courses &nbsp;·&nbsp; 31K students</div>
+          <a href="chat.html" class="btn-outline-edu d-block mt-3" style="font-size:0.83rem">Book Session</a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="instructor-card">
+          <div class="instructor-avatar" style="background:linear-gradient(135deg,#F97316,#FBBF24)">MF</div>
+          <div class="instructor-name">Mariam Fouad</div>
+          <div class="instructor-spec">UI/UX Design</div>
+          <div class="instructor-meta"><i class="bi bi-star-fill text-warning"></i> 4.8 &nbsp;·&nbsp; 7 courses &nbsp;·&nbsp; 19K students</div>
+          <a href="chat.html" class="btn-outline-edu d-block mt-3" style="font-size:0.83rem">Book Session</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">⬡ EduNova</div>
+        <p class="footer-desc" data-i18n="footer_desc">Empowering learners worldwide with quality education, accessible to all.</p>
+      </div>
+      <div class="col-lg-2">
+        <h6 class="footer-heading" data-i18n="footer_learn">Learn</h6>
+        <ul class="footer-links">
+          <li><a href="courses.html" data-i18n="nav_courses">Courses</a></li>
+          <li><a href="instructors.html" data-i18n="nav_instructors">Instructors</a></li>
+          <li><a href="scholarships.html" data-i18n="nav_scholarships">Scholarships</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2">
+        <h6 class="footer-heading" data-i18n="footer_community">Community</h6>
+        <ul class="footer-links">
+          <li><a href="forum.html" data-i18n="nav_forum">Forum</a></li>
+          <li><a href="dashboard.html" data-i18n="footer_dashboard">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-heading" data-i18n="footer_newsletter">Newsletter</h6>
+        <div class="footer-newsletter">
+          <input type="email" class="form-control" data-i18n-placeholder="footer_email_ph" placeholder="Your email address"/>
+          <button class="btn-solid-edu" data-i18n="footer_subscribe">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 EduNova. <span data-i18n="footer_rights">All rights reserved.</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/i18n.js"></script><script src="js/main.js"></script>
+</body>
+</html>

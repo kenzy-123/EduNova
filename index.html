@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduNova — Learn Without Limits</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-text">EduNova</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="nav_home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="courses.html" data-i18n="nav_courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="instructors.html" data-i18n="nav_instructors">Instructors</a></li>
+        <li class="nav-item"><a class="nav-link" href="scholarships.html" data-i18n="nav_scholarships">Scholarships</a></li>
+        <li class="nav-item"><a class="nav-link" href="forum.html" data-i18n="nav_forum">Forum</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <button class="lang-toggle" onclick="toggleLang()" id="langBtn">🌐 العربية</button>
+        <a href="login.html" class="btn-outline-edu" data-i18n="nav_login">Log in</a>
+        <a href="register.html" class="btn-solid-edu" data-i18n="nav_register">Get Started</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-bg-grid"></div>
+  <div class="container">
+    <div class="row align-items-center min-vh-100 pt-5">
+      <div class="col-lg-6">
+        <div class="hero-badge mt-5" data-i18n="hero_badge">🎓 World-class education, free for everyone</div>
+        <h1 class="hero-title">
+          <span data-i18n="hero_title1">Learn</span><br/>
+          <em data-i18n="hero_title2">Without</em><br/>
+          <span data-i18n="hero_title3">Limits.</span>
+        </h1>
+        <p class="hero-desc" data-i18n="hero_desc">Master new skills with expert-led courses, live tutoring, and a community of millions of learners worldwide.</p>
+        <div class="d-flex gap-3 flex-wrap mt-4">
+          <a href="courses.html" class="btn-solid-edu lg" data-i18n="hero_cta1">Explore Courses</a>
+          <a href="register.html" class="btn-outline-edu lg" data-i18n="hero_cta2">Join for Free</a>
+        </div>
+        <div class="hero-stats d-flex gap-4 mt-5">
+          <div><strong>50K+</strong><span data-i18n="stat_courses">Courses</span></div>
+          <div><strong>2M+</strong><span data-i18n="stat_learners">Learners</span></div>
+          <div><strong>500+</strong><span data-i18n="stat_instructors">Instructors</span></div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-flex justify-content-center">
+        <div class="hero-visual">
+          <div class="floating-card card1">
+            <i class="bi bi-play-circle-fill"></i>
+            <div>
+              <strong data-i18n="card1_title">Live Session</strong>
+              <span data-i18n="card1_sub">Starting now</span>
+            </div>
+          </div>
+          <div class="hero-circle">
+            <div class="inner-ring">
+              <span class="circle-icon">⬡</span>
+            </div>
+          </div>
+          <div class="floating-card card2">
+            <i class="bi bi-award-fill"></i>
+            <div>
+              <strong data-i18n="card2_title">Certificate</strong>
+              <span data-i18n="card2_sub">Earned today</span>
+            </div>
+          </div>
+          <div class="floating-card card3">
+            <i class="bi bi-graph-up-arrow"></i>
+            <div>
+              <strong data-i18n="card3_title">Progress</strong>
+              <span>78%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section-pad bg-alt">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <h2 class="section-title" data-i18n="cat_title">Browse by Specialization</h2>
+      <p class="section-sub" data-i18n="cat_sub">Find your field and start learning today</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="courses.html?cat=cs" class="cat-card">
+          <div class="cat-icon">💻</div>
+          <span data-i18n="cat_cs">Computer Science</span>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="courses.html?cat=math" class="cat-card">
+          <div class="cat-icon">📐</div>
+          <span data-i18n="cat_math">Mathematics</span>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="courses.html?cat=science" class="cat-card">
+          <div class="cat-icon">🔬</div>
+          <span data-i18n="cat_science">Sciences</span>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="courses.html?cat=lang" class="cat-card">
+          <div class="cat-icon">🌍</div>
+          <span data-i18n="cat_lang">Languages</span>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="courses.html?cat=arts" class="cat-card">
+          <div class="cat-icon">🎨</div>
+          <span data-i18n="cat_arts">Arts & Design</span>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="courses.html?cat=biz" class="cat-card">
+          <div class="cat-icon">📊</div>
+          <span data-i18n="cat_biz">Business</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED COURSES -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header d-flex justify-content-between align-items-end mb-5">
+      <div>
+        <h2 class="section-title" data-i18n="feat_title">Featured Courses</h2>
+        <p class="section-sub mb-0" data-i18n="feat_sub">Handpicked by our editorial team</p>
+      </div>
+      <a href="courses.html" class="see-all" data-i18n="see_all">See all →</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="course-card">
+          <div class="course-thumb" style="background: linear-gradient(135deg,#6C63FF,#3D5AF1)">
+            <span class="course-tag" data-i18n="tag_beginner">Beginner</span>
+            <i class="bi bi-code-slash course-thumb-icon"></i>
+          </div>
+          <div class="course-body">
+            <p class="course-cat" data-i18n="cat_cs">Computer Science</p>
+            <h5 class="course-name" data-i18n="c1_name">Intro to Web Development</h5>
+            <p class="course-instructor"><i class="bi bi-person-fill"></i> Dr. Sarah Mitchell</p>
+            <div class="course-meta">
+              <span><i class="bi bi-play-btn"></i> 42 <span data-i18n="lessons">lessons</span></span>
+              <span><i class="bi bi-star-fill text-warning"></i> 4.9</span>
+              <span class="course-free" data-i18n="free">Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="course-card">
+          <div class="course-thumb" style="background: linear-gradient(135deg,#F59E0B,#EF4444)">
+            <span class="course-tag" data-i18n="tag_inter">Intermediate</span>
+            <i class="bi bi-calculator course-thumb-icon"></i>
+          </div>
+          <div class="course-body">
+            <p class="course-cat" data-i18n="cat_math">Mathematics</p>
+            <h5 class="course-name" data-i18n="c2_name">Linear Algebra & Calculus</h5>
+            <p class="course-instructor"><i class="bi bi-person-fill"></i> Prof. James Chen</p>
+            <div class="course-meta">
+              <span><i class="bi bi-play-btn"></i> 65 <span data-i18n="lessons">lessons</span></span>
+              <span><i class="bi bi-star-fill text-warning"></i> 4.8</span>
+              <span class="course-free" data-i18n="free">Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="course-card">
+          <div class="course-thumb" style="background: linear-gradient(135deg,#10B981,#0EA5E9)">
+            <span class="course-tag" data-i18n="tag_adv">Advanced</span>
+            <i class="bi bi-robot course-thumb-icon"></i>
+          </div>
+          <div class="course-body">
+            <p class="course-cat" data-i18n="cat_cs">Computer Science</p>
+            <h5 class="course-name" data-i18n="c3_name">Machine Learning Fundamentals</h5>
+            <p class="course-instructor"><i class="bi bi-person-fill"></i> Dr. Layla Hassan</p>
+            <div class="course-meta">
+              <span><i class="bi bi-play-btn"></i> 88 <span data-i18n="lessons">lessons</span></span>
+              <span><i class="bi bi-star-fill text-warning"></i> 4.9</span>
+              <span class="course-free" data-i18n="free">Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section-pad bg-alt">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <h2 class="section-title" data-i18n="how_title">How It Works</h2>
+    </div>
+    <div class="row g-4 text-center">
+      <div class="col-md-3">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <i class="bi bi-person-plus-fill step-icon"></i>
+          <h5 data-i18n="step1_title">Create Account</h5>
+          <p data-i18n="step1_desc">Sign up for free in seconds</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <i class="bi bi-search step-icon"></i>
+          <h5 data-i18n="step2_title">Find Your Course</h5>
+          <p data-i18n="step2_desc">Browse thousands of expert courses</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <i class="bi bi-play-circle-fill step-icon"></i>
+          <h5 data-i18n="step3_title">Start Learning</h5>
+          <p data-i18n="step3_desc">Watch, practice, and grow at your pace</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <i class="bi bi-award-fill step-icon"></i>
+          <h5 data-i18n="step4_title">Get Certified</h5>
+          <p data-i18n="step4_desc">Earn recognized certificates</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">⬡ EduNova</div>
+        <p class="footer-desc" data-i18n="footer_desc">Empowering learners worldwide with quality education, accessible to all.</p>
+      </div>
+      <div class="col-lg-2">
+        <h6 class="footer-heading" data-i18n="footer_learn">Learn</h6>
+        <ul class="footer-links">
+          <li><a href="courses.html" data-i18n="nav_courses">Courses</a></li>
+          <li><a href="instructors.html" data-i18n="nav_instructors">Instructors</a></li>
+          <li><a href="scholarships.html" data-i18n="nav_scholarships">Scholarships</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2">
+        <h6 class="footer-heading" data-i18n="footer_community">Community</h6>
+        <ul class="footer-links">
+          <li><a href="forum.html" data-i18n="nav_forum">Forum</a></li>
+          <li><a href="dashboard.html" data-i18n="footer_dashboard">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-heading" data-i18n="footer_newsletter">Newsletter</h6>
+        <div class="footer-newsletter">
+          <input type="email" class="form-control" data-i18n-placeholder="footer_email_ph" placeholder="Your email address"/>
+          <button class="btn-solid-edu" data-i18n="footer_subscribe">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 EduNova. <span data-i18n="footer_rights">All rights reserved.</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
